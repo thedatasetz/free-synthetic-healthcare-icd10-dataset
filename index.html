@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free 50-row synthetic healthcare CSV sample for developers. ICD-10, billing, and hospital schema—no real PII." />
+  <title>Synthetic Healthcare Dataset — Free Mini Sample</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-glow: rgba(13, 148, 136, 0.18);
+      --enterprise: #1e3a5f;
+      --enterprise-hover: #16304f;
+      --gold: #d4a853;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-glow), transparent),
+        linear-gradient(180deg, #eef6f5 0%, var(--bg) 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* Enterprise CTA banner */
+    .enterprise-banner {
+      background: linear-gradient(135deg, var(--enterprise) 0%, #2d4a6f 50%, #1a3352 100%);
+      color: #f8fafc;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(30, 58, 95, 0.25);
+    }
+
+    .enterprise-banner p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-bottom: 0.75rem;
+      max-width: 52rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-enterprise {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(180deg, #f0c96e 0%, var(--gold) 45%, #c49a3a 100%);
+      color: #1a2332;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.12),
+        0 8px 24px rgba(212, 168, 83, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-enterprise:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.1),
+        0 12px 32px rgba(212, 168, 83, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-enterprise:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .btn-enterprise svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    header {
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: rgba(13, 148, 136, 0.1);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent-dark);
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 auto 2rem;
+    }
+
+    /* Download card */
+    .download-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .download-card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .download-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .download-meta strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--accent-glow);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-download:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .file-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Grid sections */
+    section { margin-bottom: 3rem; }
+
+    section h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .feature h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .feature p {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Schema table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: ui-monospace, "Cascadia Code", monospace;
+      font-size: 0.8em;
+      background: #f1f5f9;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+
+    /* Compare tier */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .compare { grid-template-columns: 1fr; }
+    }
+
+    .tier {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .tier.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+    }
+
+    .tier h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tier ul {
+      list-style: none;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .tier li {
+      padding: 0.35rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .tier li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tier .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    footer a {
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="enterprise-banner" role="region" aria-label="Enterprise dataset offer">
+    <p>Evaluating schema fit? Start free below—or unlock the full cohort for production workloads.</p>
+    <a
+      class="btn-enterprise"
+      href="https://thedatasetz.gumroad.com/l/healthcaredataset"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+      </svg>
+      Need a production-ready 10,000+ row dataset with complex billing logic? Get the Full Enterprise Tier here
+    </a>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <span class="badge">Free developer sample</span>
+      <h1>Synthetic Healthcare <em>Test Data</em></h1>
+      <p class="lead">
+        Download 50 realistic inpatient records instantly—same enterprise schema as our full product, zero real PII.
+      </p>
+    </header>
+
+    <main>
+      <article class="download-card" id="download">
+        <h2>Mini Sample — CSV</h2>
+        <p style="color: var(--muted); font-size: 0.95rem; max-width: 32rem; margin: 0 auto;">
+          <code>mini_sample_healthcare_patients.csv</code> — UTF-8, header included, ready for pandas, Spark, or Excel.
+        </p>
+        <div class="download-meta">
+          <div><strong>50</strong> patient rows</div>
+          <div><strong>12</strong> columns</div>
+          <div><strong>0</strong> real PII</div>
+        </div>
+        <a
+          class="btn-download"
+          href="mini_sample_healthcare_patients.csv"
+          download="mini_sample_healthcare_patients.csv"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Mini Sample (50 rows)
+        </a>
+        <p class="file-note">No signup · No email · Direct CSV download</p>
+      </article>
+
+      <section aria-labelledby="features-heading">
+        <h2 id="features-heading">What’s in each row</h2>
+        <div class="features">
+          <div class="feature">
+            <h3>ICD-10-CM aligned</h3>
+            <p>Real diagnosis codes matched to presenting symptoms—e.g. <code>I21.9</code>, <code>G43.909</code>, <code>E11.9</code>.</p>
+          </div>
+          <div class="feature">
+            <h3>Rx + dosages</h3>
+            <p>Prescriptions like Lisinopril, Metformin, and Amoxicillin with realistic regimen strings.</p>
+          </div>
+          <div class="feature">
+            <h3>Stay &amp; billing logic</h3>
+            <p>Admission/discharge timestamps with 1–14 day stays and encounter totals from $1,200–$75,000.</p>
+          </div>
+          <div class="feature">
+            <h3>Major payers</h3>
+            <p>Blue Cross Blue Shield, Aetna, Cigna, UnitedHealthcare, Kaiser, and more.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="schema-heading">
+        <h2 id="schema-heading">Column schema</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Patient_ID</code></td><td>UUID v4</td><td>Unique synthetic encounter ID</td></tr>
+              <tr><td><code>Full_Name</code></td><td>Text</td><td>Generated display name</td></tr>
+              <tr><td><code>Age</code></td><td>Integer</td><td>0–95, inpatient-weighted distribution</td></tr>
+              <tr><td><code>Gender</code></td><td>Text</td><td>Categorical gender label</td></tr>
+              <tr><td><code>Blood_Type</code></td><td>Text</td><td>ABO/Rh blood group</td></tr>
+              <tr><td><code>Primary_Symptom</code></td><td>Text</td><td>Chief complaint</td></tr>
+              <tr><td><code>ICD_10_Diagnosis_Code</code></td><td>Text</td><td>ICD-10-CM code</td></tr>
+              <tr><td><code>Prescribed_Medication</code></td><td>Text</td><td>Drug and dosage</td></tr>
+              <tr><td><code>Admission_Date</code></td><td>Datetime</td><td>Hospital admission</td></tr>
+              <tr><td><code>Discharge_Date</code></td><td>Datetime</td><td>Discharge (after admission)</td></tr>
+              <tr><td><code>Total_Billing_Amount</code></td><td>Decimal</td><td>USD encounter charges</td></tr>
+              <tr><td><code>Insurance_Provider</code></td><td>Text</td><td>Primary insurer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Mini Sample vs. Enterprise Tier</h2>
+        <div class="compare">
+          <div class="tier">
+            <p class="tag">You are here</p>
+            <h3>Free Mini Sample</h3>
+            <ul>
+              <li>50 rows</li>
+              <li>Full 12-column schema</li>
+              <li>Instant GitHub download</li>
+              <li>Schema &amp; pipeline smoke tests</li>
+            </ul>
+          </div>
+          <div class="tier highlight">
+            <p class="tag">Enterprise · Gumroad</p>
+            <h3>Full Production Dataset</h3>
+            <ul>
+              <li>10,000+ rows</li>
+              <li>Complex billing &amp; stay correlation</li>
+              <li>30 clinical symptom profiles</li>
+              <li>CSV / SQL formats for QA &amp; LLM training</li>
+            </ul>
+            <p style="margin-top: 1rem;">
+              <a class="btn-enterprise" href="https://thedatasetz.gumroad.com/l/healthcaredataset" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; padding: 0.7rem 1.25rem;">
+                Get Full Enterprise Tier →
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Synthetic data for testing and modeling only—not medical advice or real patient records.</p>
+      <p style="margin-top: 0.5rem;">
+        <a href="https://thedatasetz.gumroad.com/l/healthcaredataset" target="_blank" rel="noopener noreferrer">The Datasetz — Full Enterprise Tier on Gumroad</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
